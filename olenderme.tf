@@ -34,6 +34,17 @@ resource "cloudflare_dns_record" "A_www_olender_me_12ef522194807b2535cd212304977
   content = "176.97.52.155"
 }
 
+# Public feed of the self-hosted news podcast (k3s-nuc, gateway l7-external).
+# Pocket Casts fetches it over the internet.
+resource "cloudflare_dns_record" "A_news_olender_me" {
+  zone_id = "cc48edd90525ea1c42435ecc79d83b66"
+  name    = "news.olender.me"
+  type    = "A"
+  ttl     = 1
+  proxied = true
+  content = "176.97.52.155"
+}
+
 resource "cloudflare_dns_record" "TXT_olender_me_7731ed366b8b3c4b85f999bce473556e" {
   zone_id = "cc48edd90525ea1c42435ecc79d83b66"
   name    = "olender.me"
